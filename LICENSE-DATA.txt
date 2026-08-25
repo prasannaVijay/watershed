@@ -1,0 +1,43 @@
+Watershed — Ontology, Schema, Documentation, and Derived Data License
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 Prasanna Vijayanathan and Watershed contributors
+
+The following parts of this repository are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+
+  schema/          JSON Schema definitions for nodes and edges
+  docs/            Ontology specification and design documentation
+  data/processed/  Derived, reconciled graph datasets produced by this project
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate whether changes were made.
+
+Full legal code:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-readable summary (not a substitute for the legal code):
+  https://creativecommons.org/licenses/by/4.0/
+
+SUGGESTED ATTRIBUTION
+
+  Ontology and derived data from the Watershed project, licensed CC BY 4.0.
+  <repository URL>
+
+SCOPE AND EXCLUSIONS
+
+Source code under src/ is NOT covered by this license. It is licensed under the
+Apache License, Version 2.0 — see LICENSE.
+
+Raw upstream data under data/raw/ is NOT covered by this license and is not
+redistributed by this repository. Each upstream source carries its own terms.
+See DATA_LICENSES.md.
+
+NOTE ON FACTUAL CONTENT
+
+Individual facts and figures sourced from statistical agencies are generally not
+subject to copyright. This license applies to the structure, selection,
+arrangement, reconciliation, and documentation contributed by this project, and
+to any database rights that may subsist in jurisdictions recognizing them.

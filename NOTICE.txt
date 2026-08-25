@@ -1,0 +1,24 @@
+Watershed
+Copyright (c) 2026 Prasanna Vijayanathan and Watershed contributors
+
+This product includes software developed as part of the Watershed project.
+
+Portions of this repository are licensed separately:
+  - Source code (src/): Apache License 2.0 — see LICENSE
+  - Ontology, schema, docs, derived data: CC BY 4.0 — see LICENSE-DATA
+
+ATTRIBUTION — DATA SOURCES
+
+This project derives from publicly published statistics. Attribution for each
+upstream source, and the terms under which each is used, are recorded in
+DATA_LICENSES.md. Raw source data is not redistributed in this repository.
+
+ATTRIBUTION — STANDARDS AND PRIOR WORK
+
+The node and edge taxonomy draws on the United Nations System of National
+Accounts (SNA) institutional sector and transaction classifications, and on the
+Financial Industry Business Ontology (FIBO) maintained by the EDM Council.
+Neither body endorses this project.
+
+Entity identifiers follow the Legal Entity Identifier (LEI) standard published
+by GLEIF.

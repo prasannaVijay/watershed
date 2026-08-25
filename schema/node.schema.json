@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/watershed/schema/node.schema.json",
+  "title": "Watershed Node",
+  "description": "Any actor with a balance sheet: a sector, a partition of a sector, or a named entity.",
+  "type": "object",
+  "required": ["id", "type", "label"],
+  "properties": {
+    "id": { "type": "string" },
+    "type": { "enum": ["sector", "partition", "entity"] },
+    "label": { "type": "string" },
+    "parent_id": { "type": ["string", "null"] },
+    "partition_scheme": {
+      "type": ["string", "null"],
+      "description": "Which complete cover of the parent this node belongs to, e.g. 'wealth_percentile' or 'geography'. Null for sectors and entities."
+    },
+    "sna_code": {
+      "type": ["string", "null"],
+      "enum": ["S11", "S121", "S122", "S124", "S128", "S129", "S13", "S14", "S15", "S2", null]
+    },
+    "lei": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z0-9]{20}$",
+      "description": "GLEIF Legal Entity Identifier. Entity nodes only."
+    },
+    "valid_from": { "type": ["string", "null"], "format": "date" },
+    "valid_to": { "type": ["string", "null"], "format": "date" },
+
+    "location": { "$ref": "#/$defs/location" },
+    "legal_domicile": { "$ref": "#/$defs/location" },
+    "operating_location": { "$ref": "#/$defs/location" },
+
+    "scale": {
+      "type": "object",
+      "properties": {
+        "population": { "type": ["integer", "null"] },
+        "headcount": { "type": ["integer", "null"] }
+      }
+    },
+
+    "balance_sheet": {
+      "type": "array",
+      "description": "One observation per as_of date and vintage.",
+      "items": { "$ref": "#/$defs/balance_sheet_observation" }
+    }
+  },
+
+  "$defs": {
+    "location": {
+      "type": ["object", "null"],
+      "properties": {
+        "country": { "type": ["string", "null"], "description": "ISO 3166-1 alpha-2" },
+        "region": { "type": ["string", "null"], "description": "ISO 3166-2" },
+        "county": { "type": ["string", "null"], "description": "FIPS for US" },
+        "city": { "type": ["string", "null"], "description": "GeoNames ID or canonical name" },
+        "granularity": {
+          "enum": ["country", "region", "county", "city", "unknown"],
+          "description": "Finest level actually known. Never infer beyond this."
+        }
+      },
+      "required": ["granularity"]
+    },
+
+    "instrument": {
+      "enum": [
+        "currency_and_deposits",
+        "debt_securities",
+        "loans",
+        "equity_and_investment_fund_shares",
+        "insurance_pension_standardized_guarantees",
+        "financial_derivatives",
+        "other_accounts_receivable_payable",
+        "non_financial_assets"
+      ]
+    },
+
+    "provenance": {
+      "type": "object",
+      "required": ["source", "vintage", "basis"],
+      "properties": {
+        "source": { "type": "string", "description": "e.g. 'FRB_Z1', 'FRB_DFA', 'BEA_NIPA'" },
+        "series_id": { "type": ["string", "null"] },
+        "vintage": { "type": "string", "format": "date", "description": "When the source published this value" },
+        "retrieved_at": { "type": ["string", "null"], "format": "date-time" },
+        "source_hash": { "type": ["string", "null"] },
+        "basis": {
+          "enum": ["observed", "imputed", "residual"],
+          "description": "Imputed and residual values are never silently mixed with observed ones."
+        },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    },
+
+    "balance_sheet_observation": {
+      "type": "object",
+      "required": ["as_of", "positions", "provenance"],
+      "properties": {
+        "as_of": { "type": "string", "format": "date" },
+        "currency": { "type": "string", "default": "USD" },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["instrument", "side", "market_value"],
+            "properties": {
+              "instrument": { "$ref": "#/$defs/instrument" },
+              "side": { "enum": ["asset", "liability"] },
+              "market_value": { "type": "number" }
+            }
+          }
+        },
+        "revaluation": {
+          "type": ["number", "null"],
+          "description": "Change in value of holdings with no counterparty and no transaction."
+        },
+        "other_changes": { "type": ["number", "null"] },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}

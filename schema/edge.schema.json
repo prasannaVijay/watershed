@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/watershed/schema/edge.schema.json",
+  "title": "Watershed Edge",
+  "description": "One of three kinds: flow (money moved over an interval), claim (a holding at an instant), control (ownership over a validity range).",
+  "oneOf": [
+    { "$ref": "#/$defs/flow_edge" },
+    { "$ref": "#/$defs/claim_edge" },
+    { "$ref": "#/$defs/control_edge" }
+  ],
+
+  "$defs": {
+    "flow_edge": {
+      "type": "object",
+      "title": "Flow edge",
+      "required": ["kind", "from_id", "to_id", "transaction_type", "amount", "period_start", "period_end", "provenance"],
+      "properties": {
+        "kind": { "const": "flow" },
+        "from_id": { "type": "string" },
+        "to_id": { "type": "string" },
+        "transaction_type": {
+          "enum": [
+            "wages", "dividends", "interest", "rent", "proprietors_income",
+            "taxes", "social_contributions", "social_benefits", "capital_transfers",
+            "consumption_expenditure", "intermediate_purchases", "investment",
+            "net_lending", "asset_purchase", "debt_repayment", "equity_issuance", "buyback"
+          ]
+        },
+        "instrument": { "type": ["string", "null"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "default": "USD" },
+        "period_start": { "type": "string", "format": "date" },
+        "period_end": { "type": "string", "format": "date" },
+        "counterpart_edge_id": {
+          "type": ["string", "null"],
+          "description": "Every flow has a counterpart: goods against payment, or a claim created against a loan. Unpaired flows are flagged by the reconciler."
+        },
+        "provenance": { "$ref": "node.schema.json#/$defs/provenance" }
+      }
+    },
+
+    "claim_edge": {
+      "type": "object",
+      "title": "Claim edge",
+      "description": "A stable identity (holder, issuer, instrument) carrying a time series of values — not a fresh edge per period.",
+      "required": ["kind", "from_id", "to_id", "instrument", "values"],
+      "properties": {
+        "kind": { "const": "claim" },
+        "from_id": { "type": "string", "description": "Holder of the claim" },
+        "to_id": { "type": "string", "description": "Party the claim is on" },
+        "instrument": { "$ref": "node.schema.json#/$defs/instrument" },
+        "booking_location": {
+          "$ref": "node.schema.json#/$defs/location",
+          "description": "Where the asset is booked, which may differ from either party's location."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["as_of", "market_value", "provenance"],
+            "properties": {
+              "as_of": { "type": "string", "format": "date" },
+              "market_value": { "type": "number" },
+              "currency": { "type": "string", "default": "USD" },
+              "provenance": { "$ref": "node.schema.json#/$defs/provenance" }
+            }
+          }
+        }
+      }
+    },
+
+    "control_edge": {
+      "type": "object",
+      "title": "Control edge",
+      "required": ["kind", "from_id", "to_id", "valid_from", "provenance"],
+      "properties": {
+        "kind": { "const": "control" },
+        "from_id": { "type": "string", "description": "Owner" },
+        "to_id": { "type": "string", "description": "Owned" },
+        "ownership_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "control_type": { "enum": ["direct", "indirect", "beneficial"] },
+        "valid_from": { "type": "string", "format": "date" },
+        "valid_to": { "type": ["string", "null"], "format": "date" },
+        "provenance": { "$ref": "node.schema.json#/$defs/provenance" }
+      }
+    }
+  }
+}
