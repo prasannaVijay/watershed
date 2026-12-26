@@ -22,3 +22,14 @@ Neither body endorses this project.
 
 Entity identifiers follow the Legal Entity Identifier (LEI) standard published
 by GLEIF.
+
+EMPIRICAL DATA RELEASE — December 18, 2026
+Board of Governors of the Federal Reserve System, Issuer-to-Holder
+(From-Whom-to-Whom) Data, Financial Accounts of the United States:
+https://www.federalreserve.gov/releases/efa/fwtw.htm
+Board of Governors of the Federal Reserve System, Distributional Financial
+Accounts: https://www.federalreserve.gov/releases/z1/dataviz/dfa/
+Neither source endorses Watershed. See graph metadata for source hashes and vintage.
+
+Map geometry: Natural Earth, 1:110m Admin 0 countries, public domain.
+https://www.naturalearthdata.com/about/terms-of-use/

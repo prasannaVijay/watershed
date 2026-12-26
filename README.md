@@ -1,5 +1,7 @@
 # Watershed
 
+[Explore the interactive financial atlas](https://prasannavijay.github.io/watershed/)
+
 A graph model of how money flows, where it pools, and who holds claims on whom.
 
 ## Why
@@ -41,7 +43,7 @@ Residuals are first-class outputs, not noise to be suppressed.
 ## Repository layout
 
 ```
-docs/         Ontology and design notes
+docs/         Ontology, design notes and generated GitHub Pages map
 schema/       JSON Schema definitions for nodes and edges
 data/raw/     Immutable source pulls, keyed by source + vintage
 data/processed/  Reconciled graph builds
@@ -50,7 +52,7 @@ src/watershed/   Loaders, reconciliation, query layer
 
 ## Status
 
-Pre-alpha. Schema definition in progress; no data loaded yet.
+Pre-alpha. First empirical build implemented for the December 18, 2026 Fed release.
 
 ## Standards this builds on
 
@@ -76,3 +78,48 @@ because adoption is the point — cite it and use it.
 
 Raw source data is fetched by loaders at build time, never vendored. See
 [`DATA_LICENSES.md`](DATA_LICENSES.md) for per-source terms and attribution.
+
+## First empirical financial graph (December 18, 2026)
+
+The Fed FWTW and DFA releases now power an initial local graph and interactive world map.
+Install and run from this repository:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+watershed build
+watershed validate
+watershed query cross-border --limit 5
+watershed serve
+```
+
+Open **http://127.0.0.1:8000/web/**. To explore a prebuilt review bundle, skip the build
+step and run `python -m http.server 8000 --bind 127.0.0.1` from the repository root instead.
+Alternatively, open the standalone review HTML directly in your browser or generate it with
+`watershed export-html`.
+### GitHub Pages
+
+The landing page is generated as `docs/index.html` from the same UI and derived graph,
+with embedded gzip-compressed data so it requires no server, build-time network access,
+or third-party libraries. It contains no original source downloads. Publish Pages from
+`main` / `docs`. Regenerate it after a graph or UI change:
+
+```bash
+watershed build --offline
+watershed export-pages
+```
+
+Commit the generated `docs/index.html` along with the code changes. It requires a modern
+browser with native gzip decompression.
+
+The default range is eight quarters ending 2026Q3; pass `--start 1989Q3` for more history.
+Use `watershed build --offline` to rebuild from previously fetched and verified raw files.
+
+**Important:** FWTW supplies estimated outstanding claim levels, not bilateral transactions or
+revaluations. Geographic data resolves only U.S. accounts and an undivided rest-of-world
+counterparty. The map is an exposure atlas today, with sector and wealth-group detail where
+available; true money-flow arrows and country/state splits need additional data.
+
+See [methodology and verification](docs/empirical-2026-12-18.md) for source hashes, mapping,
+provenance, interpretation, limitations, reconciliation, queries and tests.
