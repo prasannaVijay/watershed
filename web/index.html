@@ -6,37 +6,39 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><span class="mark">≈</span><div>watershed<small>FINANCIAL GRAPH</small></div></div><div class="header-right"><span class="dot"></span> Federal Reserve <span id="vintage">2026-12-18</span><button id="reset" class="subtle">Reset view</button></div></header>
+<header><div class="brand"><span class="mark">≈</span><div>watershed</div></div><div class="header-right">Fed data <span id="vintage"></span><button id="reset" class="subtle">Reset view</button></div></header>
 <main>
-<section class="intro"><div><p class="eyebrow">EMPIRICAL ATLAS</p><h1>Where capital is held.</h1><p>Explore financial relationships across the U.S. and the rest of the world.</p></div><div id="coverage" class="tag">U.S. financial accounts · global counterparties</div></section>
+<section class="intro"><div><h1>Where money is held</h1><p>Explore who holds financial claims on whom, and how wealth is distributed.</p></div></section>
 <nav class="toolbar" aria-label="Graph filters">
-<div class="tabs" role="group" aria-label="Measure"><button class="tab active" data-mode="claim">Outstanding claims</button><button class="tab" data-mode="flow">Transactions</button><button class="tab" data-mode="revaluation">Revaluations</button><button class="tab" data-mode="wealth">Wealth distribution</button></div>
-<div class="filters"><label>Quarter<select id="quarter" aria-label="Quarter"></select></label><label>Instrument<select id="instrument" aria-label="Instrument"><option value="">All mapped instruments</option></select></label></div>
+<div class="tabs" role="group" aria-label="Measure"><button class="tab active" data-mode="claim">Financial claims</button><button class="tab" data-mode="flow">Cash flows</button><button class="tab" data-mode="revaluation">Price changes</button><button class="tab" data-mode="wealth">Wealth distribution</button></div>
+<div class="filters"><label>Quarter<select id="quarter" aria-label="Quarter"></select></label><label>Asset type<select id="instrument" aria-label="Asset type"><option value="">All mapped assets</option></select></label></div>
 </nav>
-<section class="notice" id="notice"><strong>Claim exposure, not cash flow.</strong> Arrows point from holder to issuer. Red means net outward exposure; green means net inward exposure. The Fed estimates these balances.</section>
+<section class="notice" id="notice">Loading financial data…</section>
 <section class="metrics" aria-label="Selected measures">
-<div><span id="label1">U.S. → rest of world</span><b id="metric1">Loading…</b><small id="note1">Outstanding claims held abroad</small></div>
-<div><span id="label2">Rest of world → U.S.</span><b id="metric2">—</b><small id="note2">Outstanding claims on U.S. issuers</small></div>
-<div><span id="label3">U.S. net direction</span><b id="metric3">—</b><small id="note3">Inward less outward claim exposure</small></div>
+<div><span id="label1"></span><b id="metric1">Loading…</b><small id="note1"></small><div id="source1" class="sources"></div></div>
+<div><span id="label2"></span><b id="metric2"></b><small id="note2"></small><div id="source2" class="sources"></div></div>
+<div><span id="label3"></span><b id="metric3"></b><small id="note3"></small><div id="source3" class="sources"></div></div>
 </section>
 <div class="workspace">
-<section class="map-panel" aria-label="Interactive world financial map">
-<div class="map-top"><div><div class="breadcrumbs"><button id="world">World</button><span id="crumb"></span></div><h2 id="map-title">Global claim exposure</h2></div><span id="encoding" class="pill">SIGNED USD · STOCK</span></div>
-<div class="map-body"><canvas id="map" aria-label="Map showing U.S. accounts and an unlocated rest-of-world aggregate"></canvas><div id="map-status" role="status"></div><div class="zoom"><button id="zoom-in" title="Zoom into U.S. sectors" aria-label="Zoom in">+</button><button id="zoom-out" title="Return to world" aria-label="Zoom out">−</button></div><div class="map-key"><div><span class="sw red"></span> Net outward <span class="sw green"></span> Net inward <span class="sw grey"></span> No geographic data</div><small>Arrow direction: holder → issuer. Rest of world has no country-level split.</small></div></div>
-<div class="map-footer"><button id="drill" class="primary">Explore U.S. sectors</button><button id="row" class="subtle">Rest of world detail</button><select id="sector" aria-label="Select a sector" hidden><option value="">All U.S. sectors</option></select><span>Natural Earth · 1:110m</span></div>
+<section class="map-panel" aria-label="Interactive financial graph">
+<div class="map-top"><div><div class="breadcrumbs"><button id="world">World</button><span id="crumb"></span></div><h2 id="map-title">Financial claims around the world</h2></div><div id="map-source" class="sources"></div></div>
+<p id="map-description" class="graph-description"></p>
+<div class="map-body" id="map-body"><canvas id="map" aria-label="Map showing U.S. accounts and the rest-of-world aggregate"></canvas><div id="map-status" role="status"></div><div class="zoom"><button id="zoom-in" title="Explore U.S. sectors" aria-label="Zoom in">+</button><button id="zoom-out" title="Return to world" aria-label="Zoom out">−</button></div><div class="map-key"><div><span class="sw red"></span> U.S. holds more <span class="sw green"></span> Others hold more <span class="sw grey"></span> No local data</div><small>Arrows: holder → issuer. The rest of world is one group.</small></div></div>
+<div id="focus-graph" class="focus-graph" hidden></div>
+<div class="map-footer"><button id="drill" class="primary">Explore U.S. sectors</button><button id="row" class="subtle">Rest of world</button><select id="sector" aria-label="Select a sector" hidden><option value="">All U.S. sectors</option></select><span id="basemap-credit">Map: Natural Earth · <a class="source-link" href="https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson" target="_blank" rel="noopener noreferrer" aria-label="source: Natural Earth map">source</a></span></div>
 </section>
 <aside class="sidebar" aria-label="Graph details">
-<div class="sidebar-head"><div><p class="eyebrow" id="side-kicker">CROSS-BORDER</p><h2 id="side-title">Largest exposures</h2></div><span id="basis" class="pill">ESTIMATED</span></div>
-<p id="side-description" class="muted">Select an exposure for its source instrument breakdown and provenance.</p>
+<div class="sidebar-head"><h2 id="side-title">Largest claims</h2><div id="side-source" class="sources"></div></div>
+<p id="side-description" class="muted"></p>
 <div id="detail-list" class="detail-list"></div>
 <div id="inspector" class="inspector" hidden></div>
 </aside>
 </div>
 <section class="bottom">
-<div><h2>Integrity report</h2><p id="checks">Loading reconciliation results…</p><button class="text-btn" id="audit-toggle">View reconciliation details</button><div id="audit-details" hidden></div></div>
-<div><h2>About this release</h2><p>Stocks and transactions are distinct. Changes in claim balances cannot identify payments, asset purchases, or price effects. DFA wealth is a separate estimated allocation, not a bilateral claim network.</p><a href="https://www.federalreserve.gov/releases/efa/fwtw.htm" target="_blank" rel="noreferrer">Issuer-to-holder documentation</a> · <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/" target="_blank" rel="noreferrer">DFA documentation</a></div>
+<div><div class="section-heading"><h2>Data checks</h2><span id="audit-source" class="sources"></span></div><p>We compare calculated balances with the published totals. Differences are shown, not hidden.</p><p id="checks">Loading…</p><button class="text-btn" id="audit-toggle" aria-expanded="false">View data checks</button><div id="audit-details" hidden></div></div>
+<div><h2>About the data</h2><p>Claims tell us what is owned or owed at a point in time. Cash flows tell us what moved. Price changes tell us how asset values changed. This release provides claims and estimated household wealth only.</p><p>Source links open the original datasets, which may be updated by the Fed after this release.</p><p>Financial claims · <a class="source-link" href="https://www.federalreserve.gov/releases/efa/fwtw.htm" target="_blank" rel="noopener noreferrer" aria-label="source: financial claims documentation">source</a> &nbsp; Wealth · <a class="source-link" href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/" target="_blank" rel="noopener noreferrer" aria-label="source: household wealth documentation">source</a></p></div>
 </section>
 </main>
-<footer>Watershed · Financial graph prototype · All balances in nominal USD</footer>
+<footer>Watershed · All amounts in U.S. dollars. K = thousand, M = million, B = billion, T = trillion.</footer>
 <script src="app.js"></script>
 </body></html>
